@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        margin: 0 auto;
+        max-width: 720px;
+        padding: 16px;
+        color: #1f2937;
+        line-height: 1.5;
+      }
+      h1, h2 {
+        margin: 0 0 12px;
+      }
+      h2 {
+        font-size: 1.25rem;
+      }
+      ul {
+        padding: 0;
+        margin: 12px 0 0;
+      }
+      li {
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        list-style: none;
+        margin: 8px 0;
+        padding: 12px;
+        background: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .job-info {
+        flex: 1 1 240px;
+      }
+      .job-title {
+        font-weight: 600;
+        display: block;
+      }
+      .job-meta {
+        color: #4b5563;
+        font-size: 0.95rem;
+      }
+      input {
+        font-size: 16px;
+        padding: 8px 10px;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+      }
+      button {
+        font-size: 0.9rem;
+        font-weight: 500;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #2563eb;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      button:hover:not(:disabled) {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+      }
+      button:disabled {
+        background: #e5e7eb;
+        border-color: #d1d5db;
+        color: #4b5563;
+        cursor: default;
+      }
+      button.saved {
+        background: #ecfdf5;
+        border-color: #10b981;
+        color: #065f46;
+      }
+      button.saved:hover:not(:disabled) {
+        background: #d1fae5;
+        border-color: #059669;
+      }
+      button.remove-btn {
+        background: #fff;
+        border-color: #dc2626;
+        color: #dc2626;
+      }
+      button.remove-btn:hover:not(:disabled) {
+        background: #fef2f2;
+        border-color: #b91c1c;
+        color: #b91c1c;
+      }
+      .feedback {
+        min-height: 1.5em;
+        margin: 8px 0 16px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        display: none;
+      }
+      .feedback.visible {
+        display: block;
+      }
+      .feedback.success {
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+      }
+      .feedback.info {
+        background: #eff6ff;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+      }
+      .feedback.error {
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+      .saved-section {
+        margin-top: 28px;
+        padding: 16px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+      }
+      .empty-state {
+        color: #6b7280;
+        margin: 8px 0 0;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Jobs</h1>
+    <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+    <input id="search" type="search" placeholder="Search by title, company or place" aria-label="Search jobs" />
+    <ul id="jobs"></ul>
+    <p id="jobs-empty" class="empty-state" hidden>No jobs match your search.</p>
+
+    <section class="saved-section" aria-labelledby="saved-heading">
+      <h2 id="saved-heading">Saved Jobs (<span id="saved-count">0</span>)</h2>
+      <ul id="saved-jobs"></ul>
+      <p id="saved-empty" class="empty-state">No saved jobs yet. Click "Save" on any job above to save it here.</p>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
